@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -15,14 +14,16 @@
             overflow: hidden;
         }
         #comic-image {
-            max-width: 100%;
-            max-height: 100%;
+            /* 기존 max-width와 max-height 대신 object-fit 사용 */
+            width: 100%; /* 너비를 화면에 꽉 채우도록 */
+            height: 100%; /* 높이를 화면에 꽉 채우도록 */
+            object-fit: contain; /* 이미지 비율을 유지하며, 잘리지 않도록 채움 */
             cursor: pointer;
         }
         #episode-info {
             position: absolute;
             bottom: 20px;
-            right: 20px; /* 우측 하단으로 변경 */
+            right: 20px;
             background: rgba(0, 0, 0, 0.5);
             padding: 5px 10px;
             color: #fff;
@@ -42,12 +43,6 @@
             cursor: pointer;
         }
     </style>
-    
-    <link rel="manifest" href="manifest.json">
-</head>
-<body>
-    <script src="script.js"></script>
-</body>
 </head>
 <body>
     <button id="start-btn">▶ 전시 시작</button>
