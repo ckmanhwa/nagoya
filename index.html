@@ -12,18 +12,27 @@
             margin: 0;
             background: #000;
             overflow: hidden;
+            position: relative; /* 자식 요소의 절대 위치 기준점 */
         }
         #comic-image {
-            /* 기존 max-width와 max-height 대신 object-fit 사용 */
-            width: 100%; /* 너비를 화면에 꽉 채우도록 */
-            height: 100%; /* 높이를 화면에 꽉 채우도록 */
-            object-fit: contain; /* 이미지 비율을 유지하며, 잘리지 않도록 채움 */
+            /* 이미지 비율을 유지하며 화면에 꽉 차게 표시 */
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
             cursor: pointer;
+            
+            /* 이미지를 중앙에 위치 */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
         }
         #episode-info {
             position: absolute;
             bottom: 20px;
-            right: 20px;
+            right: 20px; /* 우측 하단으로 변경 */
             background: rgba(0, 0, 0, 0.5);
             padding: 5px 10px;
             color: #fff;
